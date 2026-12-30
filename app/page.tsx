@@ -1,13 +1,13 @@
 import { OrbitHero } from "@/components/ui/orbit-cards-hero";
 
 const settings = {
-  brand: "Mindly",
-  titleLine1: "A clearer mind",
-  titleLine2: "for a brighter you.",
+  brand: "DNT",
+  titleLine1: "Sua clínica",
+  titleLine2: "sob controle.",
   subtitle:
-    "Mindly helps you capture ideas, organize your thoughts,\nand stay focused — all in one beautiful space.",
-  primaryCta: "Get started free",
-  secondaryCta: "Watch video",
+    "Agenda, prontuário e financeiro da sua clínica odontológica\nem um só lugar — com confirmações pelo WhatsApp e menos faltas.",
+  primaryCta: "Testar grátis",
+  secondaryCta: "Ver demonstração",
   ringSeconds: 46,
 };
 

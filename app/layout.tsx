@@ -3,9 +3,9 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Mindly — A clearer mind for a brighter you",
+  title: "DNT — Gestão da clínica odontológica",
   description:
-    "Mindly helps you capture ideas, organize your thoughts, and stay focused — all in one beautiful space.",
+    "Agenda, prontuário e financeiro da sua clínica odontológica em um só lugar, com confirmações pelo WhatsApp e menos faltas.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
