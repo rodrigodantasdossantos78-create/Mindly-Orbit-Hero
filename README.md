@@ -4,7 +4,8 @@ Página gerada a partir do componente `OrbitHero`, com o anel animado de cartõe
 
 ## Página publicada
 
-https://rodrigodantasdossantos78-create.github.io/Mindly-Orbit-Hero/
+- Vercel: https://mindly-orbit-hero.vercel.app/
+- GitHub Pages: https://rodrigodantasdossantos78-create.github.io/Mindly-Orbit-Hero/
 
 ## Rodar localmente
 
