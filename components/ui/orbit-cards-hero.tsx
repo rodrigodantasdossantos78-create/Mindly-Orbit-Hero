@@ -49,9 +49,9 @@ const CSS = `
 .oh .h1 .l2{display:block;font-style:italic;font-weight:400;font-size:98.4px;line-height:88px;font-variation-settings:'opsz' 72;letter-spacing:-.072em;word-spacing:.09em;transform:translateX(2.5px) scaleX(.987)}
 .oh .sub{left:0;right:0;top:325px;text-align:center;font-size:16.5px;line-height:21.5px;color:#8b8a87;letter-spacing:-.01em}
 .oh .btn{top:392px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:15.5px;font-weight:500;letter-spacing:-.015em;cursor:pointer}
-.oh .go{left:541px;width:180px;background:#141414;color:#fff;box-shadow:0 10px 24px -12px rgba(0,0,0,.5)}
+.oh .go{left:516px;width:180px;background:#141414;color:#fff;box-shadow:0 10px 24px -12px rgba(0,0,0,.5)}
 .oh .go:hover svg{transform:translateX(3px)}
-.oh .watch{left:736px;width:160px;background:#fdfcfa;box-shadow:inset 0 0 0 1px #ecebe7,0 6px 18px -12px rgba(0,0,0,.18)}
+.oh .watch{left:711px;width:190px;background:#fdfcfa;box-shadow:inset 0 0 0 1px #ecebe7,0 6px 18px -12px rgba(0,0,0,.18)}
 .oh .watch i{width:21px;height:21px;border-radius:50%;background:#141414;display:grid;place-items:center}
 .oh .watch i svg{width:8px;height:8px;margin-left:1.5px}
 
@@ -188,7 +188,7 @@ const CSS = `
 .oh .h1{top:158px;width:720px}
 .oh .h1 .l1{font-size:94px;line-height:86px}
 .oh .h1 .l2{font-size:90px;line-height:86px}
-.oh .sub{top:348px;width:620px;left:50px;font-size:25px;line-height:33px}
+.oh .sub{top:342px;width:640px;left:40px;font-size:21.5px;line-height:29px}
 .oh .btn{top:462px;height:64px;border-radius:32px;font-size:21px}
 .oh .go{left:104px;width:248px}
 .oh .watch{left:368px;width:248px}
@@ -212,9 +212,9 @@ const CSS = `
 const CHAT = '<svg viewBox="0 0 12 12"><path d="M6 1.3C3.2 1.3 1.2 3.1 1.2 5.4c0 1.2.6 2.3 1.6 3l-.4 2 2.1-1.1c.5.1 1 .2 1.5.2 2.8 0 4.8-1.8 4.8-4.1S8.8 1.3 6 1.3z" fill="#fff"/></svg>';
 type Panel = [number, number, number, number, string, any?];
 // [angle, arc, y, height, kind, extra]
-const P: Panel[] = [[-18.1,33.5,-34.3,84.2,'card',['ic-g','Focus','Deep work, bigger results.','h']],
-  [-4.9,29.2,102,74.5,'card',['ic-p','Ideas','Capture everything.']],
-  [47.3,38.9,43.6,74.1,'card',['ic-o','Plan','Turn ideas into action.']],
+const P: Panel[] = [[-18.1,33.5,-34.3,84.2,'card',['ic-g','Agenda','WhatsApp confirma.','h']],
+  [-4.9,29.2,102,74.5,'card',['ic-p','Prontuário','Histórico completo.']],
+  [47.3,38.9,43.6,74.1,'card',['ic-o','Financeiro','Caixa sob controle.']],
   [-41.5,29.6,86.4,89.7,'tile','m'],[44.3,29,157.6,75.6,'tile','n'],
   [-103.8,24,-30,92,'card',['ic-b','Notes','Jot it down.']],[112.6,20.8,-22,90,'drk'],[-105.2,21,90.9,73,'tile','h'],
   [-127.3,16,72.5,78,'glass'],[115.5,25,120,70,'card',['ic-k','Goals','Track progress.']],[150,22,-30,92,'card',['ic-t','Calm','Breathe, reset.']],
@@ -245,12 +245,12 @@ export interface OrbitHeroProps {
 }
 
 export function OrbitHero({
-  brand = "Mindly",
-  titleLine1 = "A clearer mind",
-  titleLine2 = "for a brighter you.",
-  subtitle = "Mindly helps you capture ideas, organize your thoughts,\nand stay focused — all in one beautiful space.",
-  primaryCta = "Get started free",
-  secondaryCta = "Watch video",
+  brand = "DNT",
+  titleLine1 = "Sua clínica",
+  titleLine2 = "sob controle.",
+  subtitle = "Agenda, prontuário e financeiro da sua clínica odontológica\nem um só lugar — com confirmações pelo WhatsApp e menos faltas.",
+  primaryCta = "Testar grátis",
+  secondaryCta = "Ver demonstração",
   ringSeconds = 46,
   className,
 }: OrbitHeroProps) {
@@ -312,8 +312,8 @@ export function OrbitHero({
       <style>{FONTS + CSS}</style>
       <div className="oh-stage">
         <a className="abs logo in-nav" aria-label="DNT — by your company 2.0"><span className="logo-crop"><img src={LOGO_DNT} alt="DNT" /></span><span className="logo-by">by your company 2.0</span></a>
-        <nav className="abs menu in-nav"><a>Features</a><a>How it works</a><a className="on">Integrations</a><a>Pricing</a></nav>
-        <a className="abs app in-nav">Get the app <Arrow d="M3 9L9 3M4 3h5v5" /></a>
+        <nav className="abs menu in-nav"><a className="on">Agenda</a><a>Prontuário</a><a>Financeiro</a><a>Planos</a></nav>
+        <a className="abs app in-nav">Começar agora <Arrow d="M3 9L9 3M4 3h5v5" /></a>
 
         <h1 className="abs h1"><span className="l1">{titleLine1}</span><span className="l2">{titleLine2}</span></h1>
         <p className="abs sub">{sub.map((l, i) => (<span key={i}>{i > 0 && <br />}{l}</span>))}</p>
@@ -333,28 +333,28 @@ export function OrbitHero({
 
         <div className="card cardL"><div className="float card" style={{ position: "absolute", inset: 0, boxShadow: "none", background: "transparent" }}>
           <span className="wave"><b /><b /><b /><b /><b /></span>
-          <h4>Turn thoughts<br />into progress.</h4>
-          <p>Capture, organise and<br />do more.</p>
+          <h4>Agenda cheia,<br />sem faltas.</h4>
+          <p>Confirmações automáticas<br />pelo WhatsApp.</p>
         </div></div>
         <div className="card cardR"><div className="float card" style={{ position: "absolute", inset: 0, boxShadow: "none", background: "transparent" }}>
           <span className="stack">{CARD_AVATARS.map((a) => <i key={a.slice(-24)} style={{ backgroundImage: `url(${a})` }} />)}<i className="plus">+</i></span>
-          <h4>Ideas, anytime,<br />anywhere.</h4>
-          <p>Sync across all<br />your devices.</p>
+          <h4>Prontuário digital,<br />sempre à mão.</h4>
+          <p>Histórico do paciente<br />em qualquer lugar.</p>
         </div></div>
 
         <div className="abs badge">
           <svg className="orb" viewBox="0 0 90 90"><defs><path id="oh-circ" d="M45 45m-36 0a36 36 0 1 1 72 0a36 36 0 1 1 -72 0" /></defs>
-            <text><textPath href="#oh-circ" startOffset="0" textLength="222">A MORE FOCUSED YOU • EVERYDAY —</textPath></text></svg>
+            <text><textPath href="#oh-circ" startOffset="0" textLength="222">GESTÃO ODONTOLÓGICA • DNT —</textPath></text></svg>
           <svg className="star" viewBox="-15 -15 30 30"><path d="M0-15C1-4 3-1.6 13 0C3 1.6 1 4 0 15C-1 4-3 1.6-13 0C-3-1.6-1-4 0-15Z" fill="#141414" /></svg>
         </div>
 
         <span className="abs tl-line corner" />
-        <p className="abs trusted corner">Trusted by 50,000+<br />creators worldwide.</p>
+        <p className="abs trusted corner">Feito para clínicas<br />e consultórios.</p>
         <div className="abs avs">{TRUST_AVATARS.map((a) => <i key={a.slice(-24)} style={{ backgroundImage: `url(${a})` }} />)}<i className="plus">+</i></div>
 
         <svg className="abs br-star" viewBox="-11 -12 22 24"><path d="M0-12C.8-3.2 2.4-1.2 10 0C2.4 1.2.8 3.2 0 12C-.8 3.2-2.4 1.2-10 0C-2.4-1.2-.8-3.2 0-12Z" fill="#141414" /></svg>
         <span className="abs br-line corner" />
-        <p className="abs calm corner">Less chaos.<br />More clarity.</p>
+        <p className="abs calm corner">Menos faltas.<br />Mais pacientes.</p>
       </div>
     </section>
   );
