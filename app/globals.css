@@ -322,9 +322,9 @@ body {
 }
 
 .cta-final {
-  max-width: 1180px;
+  max-width: 1400px;
   margin: 96px auto 0;
-  padding: 84px 32px;
+  padding: 100px 32px;
   border-radius: 36px;
   background: linear-gradient(155deg, #3747b2, #535cca);
   text-align: center;
