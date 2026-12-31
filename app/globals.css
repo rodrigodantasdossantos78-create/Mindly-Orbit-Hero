@@ -322,12 +322,14 @@ body {
 }
 
 .cta-final {
-  width: 100%;
-  margin: 96px 0 0;
-  padding: 84px clamp(20px, 4vw, 64px);
+  max-width: 1180px;
+  margin: 96px auto 0;
+  padding: 84px 32px;
+  border-radius: 36px;
   background: linear-gradient(155deg, #3747b2, #535cca);
   text-align: center;
   color: #fff;
+  width: calc(100% - 64px);
 }
 
 .cta-final h2 {
@@ -391,8 +393,10 @@ body {
   }
 
   .cta-final {
+    width: calc(100% - 40px);
     margin-top: 64px;
     padding: 56px 24px;
+    border-radius: 28px;
   }
 
   .rodape {
