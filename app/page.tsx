@@ -1,5 +1,6 @@
 import { OrbitHero } from "@/components/ui/orbit-cards-hero";
 import { CursorTrail } from "@/components/cursor-trail";
+import { TintaDerretida } from "@/components/tinta-derretida";
 import {
   Contadores,
   OdontogramaESimulador,
@@ -197,6 +198,7 @@ export default function Page() {
       </section>
 
       <section className="cta-final">
+        <TintaDerretida />
         <h2>
           Cuide dos pacientes. <em>o DNT cuida do resto.</em>
         </h2>
