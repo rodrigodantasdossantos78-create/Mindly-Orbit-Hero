@@ -1,7 +1,7 @@
 import { OrbitHero } from "@/components/ui/orbit-cards-hero";
+import { CursorTrail } from "@/components/cursor-trail";
 import {
   Contadores,
-  CursorBolinha,
   OdontogramaESimulador,
   PainelPorDentro,
   PlanosInterativos,
@@ -91,7 +91,7 @@ function Icone({ d }: { d: string }) {
 export default function Page() {
   return (
     <main>
-      <CursorBolinha />
+      <CursorTrail />
       <OrbitHero
         brand="DNT"
         titleLine1="Cuide dos pacientes."

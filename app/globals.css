@@ -1167,53 +1167,17 @@ body {
   }
 }
 
-/* cursor de bolinha do DNT */
-html.cursor-bolinha,
-html.cursor-bolinha a,
-html.cursor-bolinha button,
-html.cursor-bolinha input,
-html.cursor-bolinha label,
-html.cursor-bolinha * {
-  cursor: none !important;
+
+/* cursor do DNT (components/cursor-trail.tsx, copiado do aplicativo):
+   cor de destaque que ele lê e as classes utilitárias que ele usa */
+:root {
+  --primary: #3747b2;
 }
-.cursor-ponto,
-.cursor-anel {
-  position: fixed;
-  top: 0;
-  left: 0;
-  border-radius: 999px;
-  pointer-events: none;
-  opacity: 0;
-  z-index: 9999;
-  will-change: transform;
-}
-.cursor-ponto {
-  width: 8px;
-  height: 8px;
-  background: #3747b2;
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85);
-  transition: width 0.18s ease, height 0.18s ease, opacity 0.25s ease;
-}
-.cursor-ponto-pequeno {
-  width: 5px;
-  height: 5px;
-}
-.cursor-anel {
-  width: 34px;
-  height: 34px;
-  border: 2px solid rgba(83, 92, 202, 0.55);
-  background: rgba(83, 92, 202, 0.06);
-  transition: width 0.22s ease, height 0.22s ease, border-color 0.22s ease,
-    background 0.22s ease, opacity 0.25s ease;
-}
-.cursor-anel-grande {
-  width: 52px;
-  height: 52px;
-  border-color: rgba(55, 71, 178, 0.8);
-  background: rgba(83, 92, 202, 0.12);
-}
-.cursor-anel-apertado {
-  width: 26px;
-  height: 26px;
-  background: rgba(83, 92, 202, 0.2);
-}
+.pointer-events-none { pointer-events: none; }
+.fixed { position: fixed; }
+.absolute { position: absolute; }
+.inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+.left-0 { left: 0; }
+.top-0 { top: 0; }
+.opacity-0 { opacity: 0; }
+.rounded-full { border-radius: 9999px; }
