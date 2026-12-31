@@ -573,8 +573,8 @@ const planosDados = [
   },
   {
     nome: "Estudos",
-    mensal: 17,
-    anual: 227,
+    mensal: 21,
+    anual: 214,
     texto: "Só as aulas, para estudar odontologia sem precisar ter uma clínica cadastrada.",
     destaque: false,
     clinica: false,
@@ -605,9 +605,7 @@ export function PlanosInterativos() {
               </p>
               <p className="plano-nota">
                 {anual
-                  ? p.clinica
-                    ? `equivale a R$ ${equivalente}/mês — economia de R$ ${p.mensal * 12 - p.anual} no ano`
-                    : `equivale a R$ ${equivalente}/mês`
+                  ? `equivale a R$ ${equivalente}/mês — economia de R$ ${p.mensal * 12 - p.anual} no ano`
                   : p.clinica
                     ? `no anual, economia de R$ ${p.mensal * 12 - p.anual}`
                     : "assinatura pessoal, sem precisar de clínica"}
