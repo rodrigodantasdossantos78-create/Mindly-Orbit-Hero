@@ -211,8 +211,8 @@ const CSS = `
 @media (prefers-reduced-motion:reduce){.oh *,.oh *::before{animation:none!important}}
 
 /* video modal */
-.oh .vback{position:absolute;inset:0;z-index:60;display:grid;place-items:center;padding:24px;background:rgba(18,22,60,.45);backdrop-filter:blur(10px);animation:oh-facein .35s ease both}
-.oh .vcard{width:min(880px,94vw);background:#fdfdfc;border-radius:26px;padding:22px;box-shadow:0 40px 80px -30px rgba(18,22,60,.55);animation:oh-vpop .5s cubic-bezier(.2,1.3,.35,1) both}
+.oh .vback{position:fixed;inset:0;z-index:9990;display:grid;place-items:center;padding:24px;background:rgba(18,22,60,.45);backdrop-filter:blur(10px);animation:oh-facein .35s ease both;overscroll-behavior:contain}
+.oh .vcard{width:min(880px,94vw);max-height:calc(100dvh - 48px);overflow:auto;background:#fdfdfc;border-radius:26px;padding:22px;box-shadow:0 40px 80px -30px rgba(18,22,60,.55);animation:oh-vpop .5s cubic-bezier(.2,1.3,.35,1) both}
 @keyframes oh-vpop{from{opacity:0;transform:translateY(26px) scale(.94)}to{opacity:1;transform:none}}
 .oh .vhead{display:flex;align-items:center;justify-content:space-between;margin:2px 4px 16px}
 .oh .vhead h3{font-size:19px;font-weight:600;letter-spacing:-.02em;color:#151515}
@@ -293,7 +293,17 @@ export function OrbitHero({
     if (!videoOpen) return;
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setVideoOpen(false); };
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    // Modal aberto: a página atrás não rola (nem a barra de rolagem mexe).
+    const html = document.documentElement;
+    const body = document.body;
+    const antes = { html: html.style.overflow, body: body.style.overflow };
+    html.style.overflow = "hidden";
+    body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      html.style.overflow = antes.html;
+      body.style.overflow = antes.body;
+    };
   }, [videoOpen]);
   const [sel, setSel] = useState({ left: 4, width: 82, ready: false });
 
@@ -431,7 +441,7 @@ export function OrbitHero({
               <div><h3>Conheça o DNT</h3><p>Agenda, prontuário, financeiro e estudos num só lugar.</p></div>
               <button className="vclose" aria-label="Fechar" onClick={() => setVideoOpen(false)}>✕</button>
             </div>
-            <div className="vstage">
+            <div className="vstage" data-cursor-normal>
               {videoSrc ? (
                 <video src={videoSrc} controls autoPlay playsInline />
               ) : (
