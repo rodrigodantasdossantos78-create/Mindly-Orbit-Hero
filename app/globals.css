@@ -168,7 +168,7 @@ body {
 
 .cartao.azul p,
 .cartao.azul li {
-  color: #dfe3ff;
+  color: #1d214f;
 }
 
 .cartao.azul li {
@@ -257,7 +257,7 @@ body {
 }
 
 .plano.destaque p {
-  color: #dfe3ff;
+  color: #1d214f;
 }
 
 .botao {
@@ -336,11 +336,11 @@ body {
 }
 
 .cta-final h2 {
-  color: #fff;
+  color: #121212;
 }
 
 .cta-final h2 em {
-  color: #fdff00;
+  color: #121212;
 }
 
 .cta-final p {
@@ -348,7 +348,7 @@ body {
   max-width: 520px;
   font-size: 17px;
   line-height: 1.55;
-  color: #dfe3ff;
+  color: #1d214f;
 }
 
 .botao.claro {
@@ -1067,7 +1067,7 @@ body {
   margin: 0;
   font-size: 14.5px;
   line-height: 1.55;
-  color: #dfe3ff;
+  color: #1d214f;
 }
 
 .simulador-resultado b {
