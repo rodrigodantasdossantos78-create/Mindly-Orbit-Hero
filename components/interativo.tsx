@@ -558,7 +558,7 @@ const planosDados = [
   {
     nome: "Essencial",
     mensal: 52,
-    anual: 520,
+    anual: 543,
     texto: "A gestão da clínica no dia a dia: agenda, pacientes, prontuário e financeiro.",
     destaque: false,
     clinica: true,
@@ -566,7 +566,7 @@ const planosDados = [
   {
     nome: "Profissional",
     mensal: 82,
-    anual: 820,
+    anual: 843,
     texto: "A gestão completa da clínica, com a área de Estudos já inclusa na assinatura.",
     destaque: true,
     clinica: true,
@@ -574,7 +574,7 @@ const planosDados = [
   {
     nome: "Estudos",
     mensal: 17,
-    anual: 204,
+    anual: 227,
     texto: "Só as aulas, para estudar odontologia sem precisar ter uma clínica cadastrada.",
     destaque: false,
     clinica: false,
@@ -606,10 +606,10 @@ export function PlanosInterativos() {
               <p className="plano-nota">
                 {anual
                   ? p.clinica
-                    ? `equivale a R$ ${equivalente}/mês — o ano sai por 10 meses`
+                    ? `equivale a R$ ${equivalente}/mês — economia de R$ ${p.mensal * 12 - p.anual} no ano`
                     : `equivale a R$ ${equivalente}/mês`
                   : p.clinica
-                    ? "no anual, o ano sai por 10 meses"
+                    ? `no anual, economia de R$ ${p.mensal * 12 - p.anual}`
                     : "assinatura pessoal, sem precisar de clínica"}
               </p>
               <p>{p.texto}</p>
