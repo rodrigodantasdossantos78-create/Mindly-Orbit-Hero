@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { TOOTH_DRAWINGS, toothDrawingKey } from "./odontograma/odontogram-teeth";
+import { ToothArt } from "./odontograma/odontogram-drawing";
 
 const APP_URL = "https://dnt-gold.vercel.app";
 
@@ -357,35 +359,66 @@ export function PainelPorDentro() {
   );
 }
 
-/* ---------- 3. odontograma interativo ---------- */
+/* ---------- 3. odontograma do DNT ---------- */
 
-type EstadoDente = 0 | 1 | 2; // saudável, em tratamento, concluído
+// Desenhos, marcações e quadro de faces copiados do odontograma
+// de verdade do aplicativo (components/odontograma/).
+type EstadoDente = 0 | 1 | 2; // saudável, cárie, reconstrução em resina
 const superior = [18, 17, 16, 15, 14, 13, 12, 11, 21, 22, 23, 24, 25, 26, 27, 28];
 const inferior = [48, 47, 46, 45, 44, 43, 42, 41, 31, 32, 33, 34, 35, 36, 37, 38];
+const ITENS: Record<EstadoDente, string[]> = {
+  0: [],
+  1: ["carie"],
+  2: ["recon"],
+};
+const FACE_FILL: Record<EstadoDente, string> = {
+  0: "#ffffff",
+  1: "#fecaca",
+  2: "#bfdbfe",
+};
 
 function Dente({
   numero,
   estado,
-  invertido,
   aoTocar,
 }: {
   numero: number;
   estado: EstadoDente;
-  invertido?: boolean;
   aoTocar: () => void;
 }) {
-  const nomes = ["saudável", "em tratamento", "concluído"];
+  const nomes = ["saudável", "com cárie", "reconstruído em resina"];
+  const drawing = TOOTH_DRAWINGS[toothDrawingKey(numero, false)];
+  const face = FACE_FILL[estado];
   return (
     <button
-      className={`dente e${estado}${invertido ? " invertido" : ""}`}
+      className="dente"
       onClick={aoTocar}
       aria-label={`Dente ${numero}, ${nomes[estado]}. Toque para mudar.`}
       title={`Dente ${numero} — ${nomes[estado]}`}
     >
-      <svg viewBox="0 0 40 48" aria-hidden="true">
-        <path d="M8 6c-3 0-5 3-5 7 0 6 3 8 4 14 1 6 2 13 5 13 3.4 0 3-9 8-9s4.6 9 8 9c3 0 4-7 5-13 1-6 4-8 4-14 0-4-2-7-5-7-5 0-7 2-12 2S13 6 8 6z" />
+      <span className={drawing.upper ? "dente-arte ordem1" : "dente-arte ordem3"}>
+        <ToothArt
+          uid={`landing-t${numero}`}
+          cacheKey={toothDrawingKey(numero, false)}
+          drawing={drawing}
+          items={ITENS[estado]}
+          mostrarCanal
+          size={30}
+        />
+      </span>
+      <svg
+        className={drawing.upper ? "dente-faces ordem2" : "dente-faces ordem1"}
+        viewBox="0 0 40 40"
+        aria-hidden="true"
+      >
+        <rect x={1.6} y={1.6} width={36.8} height={36.8} rx={4.8} fill="#fff" stroke="#dfe3ff" strokeWidth={1.2} />
+        <rect x={9.6} y={9.6} width={20.8} height={20.8} rx={2} fill={face} stroke="#dfe3ff" strokeWidth={0.7} />
+        <path d="M 1.6 1.6 L 38.4 1.6 L 30.4 9.6 L 9.6 9.6 Z" fill="#fff" stroke="#dfe3ff" strokeWidth={0.7} />
+        <path d="M 1.6 38.4 L 38.4 38.4 L 30.4 30.4 L 9.6 30.4 Z" fill="#fff" stroke="#dfe3ff" strokeWidth={0.7} />
+        <path d="M 1.6 1.6 L 1.6 38.4 L 9.6 30.4 L 9.6 9.6 Z" fill="#fff" stroke="#dfe3ff" strokeWidth={0.7} />
+        <path d="M 38.4 1.6 L 38.4 38.4 L 30.4 30.4 L 30.4 9.6 Z" fill="#fff" stroke="#dfe3ff" strokeWidth={0.7} />
       </svg>
-      <span>{numero}</span>
+      <span className={drawing.upper ? "ordem3" : "ordem2"}>{numero}</span>
     </button>
   );
 }
@@ -400,13 +433,14 @@ function Odontograma() {
   const tocar = (n: number) =>
     setEstados((e) => ({ ...e, [n]: (((e[n] ?? 0) + 1) % 3) as EstadoDente }));
   const marcados = Object.values(estados).filter((e) => e > 0).length;
-  const emTratamento = Object.values(estados).filter((e) => e === 1).length;
-  const concluidos = Object.values(estados).filter((e) => e === 2).length;
+  const caries = Object.values(estados).filter((e) => e === 1).length;
+  const reconstruidos = Object.values(estados).filter((e) => e === 2).length;
   return (
     <article className="cartao interativo-cartao">
-      <h3>Odontograma que responde ao toque</h3>
+      <h3>O odontograma do DNT, de verdade</h3>
       <p>
-        Toque num dente para marcar o estado dele, como no prontuário do paciente.
+        Os mesmos dentes, marcações e quadro de faces do prontuário. Toque num
+        dente para marcar cárie ou reconstrução em resina.
       </p>
       <div className="odontograma">
         <div className="fileira">
@@ -416,7 +450,7 @@ function Odontograma() {
         </div>
         <div className="fileira">
           {inferior.map((n) => (
-            <Dente key={n} numero={n} estado={estados[n] ?? 0} invertido aoTocar={() => tocar(n)} />
+            <Dente key={n} numero={n} estado={estados[n] ?? 0} aoTocar={() => tocar(n)} />
           ))}
         </div>
       </div>
@@ -425,16 +459,16 @@ function Odontograma() {
           <i className="amostra e0" /> saudável
         </span>
         <span className="legenda-item">
-          <i className="amostra e1" /> em tratamento
+          <i className="amostra carie" /> cárie
         </span>
         <span className="legenda-item">
-          <i className="amostra e2" /> concluído
+          <i className="amostra recon" /> reconstrução em resina
         </span>
       </div>
       <p className="odonto-contador" aria-live="polite">
         {marcados === 0
           ? "Nenhum dente marcado por aqui."
-          : `${marcados} ${marcados === 1 ? "dente marcado" : "dentes marcados"}: ${emTratamento} em tratamento, ${concluidos} ${concluidos === 1 ? "concluído" : "concluídos"}.`}
+          : `${marcados} ${marcados === 1 ? "dente marcado" : "dentes marcados"}: ${caries} com cárie, ${reconstruidos} ${reconstruidos === 1 ? "reconstruído" : "reconstruídos"}.`}
       </p>
     </article>
   );
