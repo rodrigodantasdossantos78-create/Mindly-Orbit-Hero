@@ -22,9 +22,8 @@ body {
 }
 
 .secao {
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 96px 32px 24px;
+  width: 100%;
+  padding: 96px clamp(20px, 4vw, 64px) 24px;
   text-align: center;
 }
 
@@ -323,14 +322,12 @@ body {
 }
 
 .cta-final {
-  max-width: 1180px;
-  margin: 96px auto 0;
-  padding: 84px 32px;
-  border-radius: 36px;
+  width: 100%;
+  margin: 96px 0 0;
+  padding: 84px clamp(20px, 4vw, 64px);
   background: linear-gradient(155deg, #3747b2, #535cca);
   text-align: center;
   color: #fff;
-  width: calc(100% - 64px);
 }
 
 .cta-final h2 {
@@ -365,9 +362,8 @@ body {
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 44px 32px 52px;
+  width: 100%;
+  padding: 44px clamp(20px, 4vw, 64px) 52px;
   font-size: 14px;
   color: #8b8fc0;
 }
@@ -395,10 +391,8 @@ body {
   }
 
   .cta-final {
-    width: calc(100% - 40px);
     margin-top: 64px;
     padding: 56px 24px;
-    border-radius: 28px;
   }
 
   .rodape {
@@ -409,9 +403,9 @@ body {
 /* ---------- seções interativas ---------- */
 
 .contadores {
-  max-width: 1180px;
-  margin: 8px auto 0;
-  padding: 40px 32px 0;
+  width: 100%;
+  margin: 8px 0 0;
+  padding: 40px clamp(20px, 4vw, 64px) 0;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 18px;
