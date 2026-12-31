@@ -629,13 +629,10 @@ export function CursorBolinha() {
   const anelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const fino = window.matchMedia("(pointer: fine)");
-    if (!fino.matches) return;
     const ponto = pontoRef.current;
     const anel = anelRef.current;
     if (!ponto || !anel) return;
 
-    document.documentElement.classList.add("cursor-bolinha");
     let x = -100;
     let y = -100;
     let ax = -100;
@@ -652,7 +649,9 @@ export function CursorBolinha() {
     };
     raf = requestAnimationFrame(desenhar);
 
-    const mover = (e: MouseEvent) => {
+    const mover = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      document.documentElement.classList.add("cursor-bolinha");
       x = e.clientX;
       y = e.clientY;
       if (!visivel) {
@@ -677,14 +676,14 @@ export function CursorBolinha() {
     const apertar = () => anel.classList.add("cursor-anel-apertado");
     const soltar = () => anel.classList.remove("cursor-anel-apertado");
 
-    window.addEventListener("mousemove", mover, { passive: true });
+    window.addEventListener("pointermove", mover, { passive: true });
     document.documentElement.addEventListener("mouseleave", sair);
     window.addEventListener("mousedown", apertar);
     window.addEventListener("mouseup", soltar);
     return () => {
       cancelAnimationFrame(raf);
       document.documentElement.classList.remove("cursor-bolinha");
-      window.removeEventListener("mousemove", mover);
+      window.removeEventListener("pointermove", mover);
       document.documentElement.removeEventListener("mouseleave", sair);
       window.removeEventListener("mousedown", apertar);
       window.removeEventListener("mouseup", soltar);

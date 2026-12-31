@@ -1168,14 +1168,13 @@ body {
 }
 
 /* cursor de bolinha do DNT */
-@media (pointer: fine) {
-  html.cursor-bolinha,
-  html.cursor-bolinha a,
-  html.cursor-bolinha button,
-  html.cursor-bolinha input,
-  html.cursor-bolinha label {
-    cursor: none;
-  }
+html.cursor-bolinha,
+html.cursor-bolinha a,
+html.cursor-bolinha button,
+html.cursor-bolinha input,
+html.cursor-bolinha label,
+html.cursor-bolinha * {
+  cursor: none !important;
 }
 .cursor-ponto,
 .cursor-anel {
@@ -1217,10 +1216,4 @@ body {
   width: 26px;
   height: 26px;
   background: rgba(83, 92, 202, 0.2);
-}
-@media (pointer: coarse) {
-  .cursor-ponto,
-  .cursor-anel {
-    display: none;
-  }
 }
