@@ -1181,3 +1181,100 @@ body {
 .top-0 { top: 0; }
 .opacity-0 { opacity: 0; }
 .rounded-full { border-radius: 9999px; }
+
+/* barra de rolagem: mesmo estilo do DNT (copiado do globals.css do aplicativo) */
+/* Padrao unico de barra de rolagem do app inteiro (o mesmo da pagina
+   de detalhes do paciente): fina e discreta, só a barra,
+   sem os triângulos/setinhas das pontas (Chrome/Edge/Safari). A barra
+   continua visível onde indica rolagem, inclusive no canto da tela
+   dos detalhes do colaborador. */
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: oklch(0.6 0 0 / 0.35);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.5 0 0 / 0.55);
+  background-clip: padding-box;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: oklch(0.65 0 0 / 0.35);
+  background-clip: padding-box;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.75 0 0 / 0.55);
+  background-clip: padding-box;
+}
+
+/* Unica excecao de cor: na sidebar azul do tema claro a barra padrao
+   (cinza) fica escura demais sobre o azul; aqui ela e azul clarinho,
+   bem visivel, no mesmo formato. No tema escuro segue o padrao. */
+html:not(.dark) .sidebar-azul::-webkit-scrollbar-thumb,
+html:not(.dark) .sidebar-azul ::-webkit-scrollbar-thumb {
+  background: rgba(173, 197, 255, 0.75);
+  background-clip: padding-box;
+}
+
+html:not(.dark) .sidebar-azul::-webkit-scrollbar-thumb:hover,
+html:not(.dark) .sidebar-azul ::-webkit-scrollbar-thumb:hover {
+  background: rgba(196, 214, 255, 0.95);
+  background-clip: padding-box;
+}
+
+/* Firefox: barra fina, também sem setinhas. Só onde o navegador não
+   entende as regras ::-webkit-scrollbar acima, para uma não anular a
+   outra no Chrome. */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: oklch(0.6 0 0 / 0.35) transparent;
+  }
+
+  .dark * {
+    scrollbar-color: oklch(0.65 0 0 / 0.35) transparent;
+  }
+
+  html:not(.dark) .sidebar-azul,
+  html:not(.dark) .sidebar-azul * {
+    scrollbar-color: rgba(173, 197, 255, 0.75) transparent;
+  }
+}
+
+/* Celular: a barrinha de rolagem some da tela no app inteiro, mas
+   a rolagem por toque continua igual. No computador ela continua
+   visível no padrão acima. */
+@media (max-width: 767px) {
+  * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  ::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    display: none;
+  }
+}
