@@ -6,7 +6,7 @@
  * (metaballs em WebGL) que escorre do topo quando o card entra
  * na tela, forma uma poça larga atravessando o título e segue
  * o mouse como rastro. Onde a tinta cruza as letras do título,
- * ela vira cromado iridescente (máscara do texto no shader).
+ * o texto fica preto (máscara do texto no shader).
  */
 
 import { useEffect, useRef } from "react";
@@ -25,10 +25,8 @@ const FRAG = [
   " float a=smoothstep(1.-w,1.+w,f);",
   " vec2 uv=gl_FragCoord.xy/uRes;",
   " vec4 tex=uHasTex>0.5?texture2D(uTex,uv):vec4(0.);",
-  " vec3 irid=0.55+0.45*cos(6.2832*(f*0.22+q.x*0.0016-q.y*0.001+uTime*0.12+vec3(0.,0.33,0.67)));",
-  " float edge=1.-smoothstep(1.,2.4,f);",
-  " vec3 chrome=mix(vec3(.97,.97,.95),irid,.18+.82*edge);",
-  " vec3 col=mix(uInk,chrome,tex.r);",
+  // onde a tinta cruza as letras do título, o texto fica preto
+  " vec3 col=mix(uInk,vec3(.07,.07,.07),tex.r);",
   " gl_FragColor=vec4(col*a,a);",
   "}",
 ].join("\n");
@@ -205,7 +203,7 @@ export function TintaDerretida() {
     let dpr = 1;
     let hasTex = 0;
 
-    // Máscara do título: onde a tinta cruza as letras, vira cromado.
+    // Máscara do título: onde a tinta cruza as letras, ficam pretas.
     const pintarMascara = () => {
       const titulo = card.querySelector("h2");
       if (!titulo || !w || !h) return;
@@ -217,30 +215,41 @@ export function TintaDerretida() {
       const origem = card.getBoundingClientRect();
       ctx.scale(dpr, dpr);
       ctx.fillStyle = "#fff";
-      ctx.textAlign = "center";
-      // desenha cada pedaço do título (texto normal + itálico) na posição real
+      ctx.textAlign = "left";
+      ctx.textBaseline = "alphabetic";
+      // desenha palavra por palavra na posição exata de cada uma, para a
+      // máscara bater com as letras mesmo quando o título quebra em linhas
       const walker = document.createTreeWalker(titulo, NodeFilter.SHOW_TEXT);
       const range = document.createRange();
       let node: Node | null;
       while ((node = walker.nextNode())) {
         const texto = node.textContent || "";
         if (!texto.trim()) continue;
-        range.selectNodeContents(node);
-        const r = range.getBoundingClientRect();
         const el = node.parentElement || titulo;
         const cs = getComputedStyle(el);
         ctx.font =
           cs.fontStyle + " " + cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
-        ctx.textBaseline = "alphabetic";
+        const ls = parseFloat(cs.letterSpacing);
+        const ctxLs = ctx as CanvasRenderingContext2D & { letterSpacing?: string };
+        if ("letterSpacing" in ctxLs)
+          ctxLs.letterSpacing = (isNaN(ls) ? 0 : ls) + "px";
         const m = ctx.measureText("Hg");
         const ascent = m.fontBoundingBoxAscent || parseFloat(cs.fontSize) * 0.8;
         const descent = m.fontBoundingBoxDescent || parseFloat(cs.fontSize) * 0.2;
-        const pad = (r.height - (ascent + descent)) / 2;
-        ctx.fillText(
-          texto.trim(),
-          r.left - origem.left + r.width / 2,
-          r.top - origem.top + pad + ascent
-        );
+        const palavras = texto.matchAll(/\S+/g);
+        for (const palavra of palavras) {
+          const ini = palavra.index ?? 0;
+          range.setStart(node, ini);
+          range.setEnd(node, ini + palavra[0].length);
+          const r = range.getBoundingClientRect();
+          if (!r.width) continue;
+          const pad = (r.height - (ascent + descent)) / 2;
+          ctx.fillText(
+            palavra[0],
+            r.left - origem.left,
+            r.top - origem.top + pad + ascent
+          );
+        }
       }
       gl.bindTexture(gl.TEXTURE_2D, tex);
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
@@ -267,6 +276,7 @@ export function TintaDerretida() {
     document.fonts?.ready.then(() => pintarMascara()).catch(() => {});
     const ro = new ResizeObserver(medir);
     ro.observe(card);
+    const repintar = window.setInterval(pintarMascara, 1500);
 
     let px = -1e4;
     let py = -1e4;
@@ -379,6 +389,7 @@ export function TintaDerretida() {
     return () => {
       alive = false;
       cancelAnimationFrame(raf);
+      window.clearInterval(repintar);
       ro.disconnect();
       window.removeEventListener("pointermove", onMove);
     };

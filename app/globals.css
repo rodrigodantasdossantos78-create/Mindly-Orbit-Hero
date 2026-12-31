@@ -336,11 +336,11 @@ body {
 }
 
 .cta-final h2 {
-  color: #121212;
+  color: #fff;
 }
 
 .cta-final h2 em {
-  color: #121212;
+  color: #fdff00;
 }
 
 .cta-final p {
@@ -348,7 +348,7 @@ body {
   max-width: 520px;
   font-size: 17px;
   line-height: 1.55;
-  color: #1d214f;
+  color: #dfe3ff;
 }
 
 .botao.claro {
