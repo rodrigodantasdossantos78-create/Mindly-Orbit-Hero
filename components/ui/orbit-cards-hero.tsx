@@ -394,10 +394,6 @@ export function OrbitHero({
           <path className="pulse" d="M219 446C219 520 262 598 420 612" />
           <path className="pulse r" d="M1216 548C1214 604 1176 646 1016 662" />
         </svg>
-        <div className="abs scene"><div className="world"><span className="glow" />
-          
-          <div className="ringwrap"><div className="orb"><div className="spin" ref={spinRef} /></div></div>
-        </div></div>
 
         <div className="card cardL"><div className="float card" style={{ position: "absolute", inset: 0, boxShadow: "none", background: "transparent" }}>
           <span className="wave"><b /><b /><b /><b /><b /></span>
